@@ -3,9 +3,9 @@ package parqueadero.modelo;
 public class Vehiculo {
 
     protected String placa;
-    protected String tipo;
+    protected TipoVehiculo tipo;
 
-    public Vehiculo(String placa, String tipo) {
+    public Vehiculo(TipoVehiculo tipo, String placa) {
         this.placa = placa;
         this.tipo = tipo;
     }
@@ -14,7 +14,7 @@ public class Vehiculo {
         return placa;
     }
 
-    public String getTipo() {
+    public TipoVehiculo getTipo() {
         return tipo;
     }
 }

@@ -1,5 +1,9 @@
 package parqueadero.impresion;
 
+import java.util.Map;
+
+import parqueadero.modelo.TipoVehiculo;
+
 public class ImpresoraReportes {
 
     private static final String LINEA = "==============================";
@@ -13,11 +17,11 @@ public class ImpresoraReportes {
         System.out.println(LINEA);
     }
 
-    public void imprimirReporteMensual(int carros, int motos, int bicicletas, double ingresos) {
+    public void imprimirReporteMensual(Map<TipoVehiculo, Integer> vehiculosPorTipo, double ingresos) {
         System.out.println("====== REPORTE MENSUAL =======");
-        System.out.println("Carros:     " + carros);
-        System.out.println("Motos:      " + motos);
-        System.out.println("Bicicletas: " + bicicletas);
+        for (Map.Entry<TipoVehiculo, Integer> fila : vehiculosPorTipo.entrySet()) {
+            System.out.println(String.format("%-11s %d", fila.getKey().getNombrePlural() + ":", fila.getValue()));
+        }
         System.out.println("Ingresos:   " + FormatoMoneda.formatear(ingresos));
         System.out.println(LINEA);
     }

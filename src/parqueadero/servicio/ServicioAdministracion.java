@@ -1,8 +1,13 @@
 package parqueadero.servicio;
 
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+
 import parqueadero.caja.Caja;
 import parqueadero.impresion.ImpresoraReportes;
 import parqueadero.modelo.Registro;
+import parqueadero.modelo.TipoVehiculo;
 import parqueadero.notificacion.NotificadorCorreo;
 import parqueadero.repositorio.RepositorioMemoria;
 
@@ -12,13 +17,15 @@ public class ServicioAdministracion {
     private final Caja caja;
     private final ImpresoraReportes impresora;
     private final NotificadorCorreo notificador;
+    private final List<TipoVehiculo> tiposVehiculo;
 
     public ServicioAdministracion(RepositorioMemoria repositorio, Caja caja, ImpresoraReportes impresora,
-            NotificadorCorreo notificador) {
+            NotificadorCorreo notificador, List<TipoVehiculo> tiposVehiculo) {
         this.repositorio = repositorio;
         this.caja = caja;
         this.impresora = impresora;
         this.notificador = notificador;
+        this.tiposVehiculo = tiposVehiculo;
     }
 
     public void cerrarCaja() {
@@ -29,23 +36,18 @@ public class ServicioAdministracion {
     }
 
     public void generarReporteMensual() {
-        int carros = 0;
-        int motos = 0;
-        int bicicletas = 0;
+        Map<TipoVehiculo, Integer> vehiculosPorTipo = new LinkedHashMap<>();
+        for (TipoVehiculo tipo : tiposVehiculo) {
+            vehiculosPorTipo.put(tipo, 0);
+        }
         double ingresos = 0;
         for (Registro r : repositorio.listar()) {
-            if (r.getTipo().equals("CARRO")) {
-                carros++;
-            } else if (r.getTipo().equals("MOTO")) {
-                motos++;
-            } else if (r.getTipo().equals("BICICLETA")) {
-                bicicletas++;
-            }
+            vehiculosPorTipo.merge(r.getTipo(), 1, Integer::sum);
             if (!r.isActivo()) {
                 ingresos = ingresos + r.getValor();
             }
         }
-        impresora.imprimirReporteMensual(carros, motos, bicicletas, ingresos);
+        impresora.imprimirReporteMensual(vehiculosPorTipo, ingresos);
         impresora.terminarOperacion();
     }
 

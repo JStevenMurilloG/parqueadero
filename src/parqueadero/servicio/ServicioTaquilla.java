@@ -37,23 +37,7 @@ public class ServicioTaquilla {
             identificador = vehiculo.getPlaca();
         }
 
-        int cupos;
-        switch (vehiculo.getTipo()) {
-            case "CARRO":
-                cupos = 2;
-                break;
-            case "MOTO":
-                cupos = 3;
-                break;
-            case "BICICLETA":
-                cupos = 5;
-                break;
-            default:
-                impresora.imprimirTipoNoSoportado(vehiculo.getTipo());
-                return;
-        }
-
-        if (repositorio.contarActivosPorTipo(vehiculo.getTipo()) >= cupos) {
+        if (!vehiculo.getTipo().hayCupo(repositorio.contarActivosPorTipo(vehiculo.getTipo()))) {
             impresora.imprimirSinCupo(vehiculo.getTipo(), identificador);
             impresora.terminarOperacion();
             return;
@@ -76,16 +60,7 @@ public class ServicioTaquilla {
 
         long horas = registro.horasCobradas(hora);
 
-        double valor;
-        if (registro.getTipo().equals("CARRO")) {
-            valor = horas * 4000;
-        } else if (registro.getTipo().equals("MOTO")) {
-            valor = horas * 2000;
-        } else if (registro.getTipo().equals("BICICLETA")) {
-            valor = horas * 500;
-        } else {
-            valor = 0;
-        }
+        double valor = registro.getTipo().calcularValor(horas);
 
         if (registro.getCliente().isEstudiante()) {
             valor = valor - (valor * 0.10);

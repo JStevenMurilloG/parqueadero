@@ -6,7 +6,7 @@ import java.time.LocalDateTime;
 public class Registro {
 
     private final String identificador;
-    private final String tipo;
+    private final TipoVehiculo tipo;
     private final Cliente cliente;
     private final LocalDateTime horaEntrada;
     private LocalDateTime horaSalida;
@@ -14,7 +14,7 @@ public class Registro {
     private String medioPago;
     private boolean activo;
 
-    public Registro(String identificador, String tipo, Cliente cliente, LocalDateTime horaEntrada) {
+    public Registro(String identificador, TipoVehiculo tipo, Cliente cliente, LocalDateTime horaEntrada) {
         this.identificador = identificador;
         this.tipo = tipo;
         this.cliente = cliente;
@@ -43,7 +43,7 @@ public class Registro {
         return identificador;
     }
 
-    public String getTipo() {
+    public TipoVehiculo getTipo() {
         return tipo;
     }
 

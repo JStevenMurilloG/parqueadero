@@ -4,8 +4,8 @@ public class Bicicleta extends Vehiculo {
 
     private String codigoFicha;
 
-    public Bicicleta(String codigoFicha) {
-        super(null, "BICICLETA");
+    public Bicicleta(TipoVehiculo tipo, String codigoFicha) {
+        super(tipo, null);
         this.codigoFicha = codigoFicha;
     }
 

@@ -2,6 +2,7 @@ package parqueadero.impresion;
 
 import parqueadero.modelo.ClienteMensualidad;
 import parqueadero.modelo.Registro;
+import parqueadero.modelo.TipoVehiculo;
 
 public class ImpresoraTiquetes {
 
@@ -9,7 +10,7 @@ public class ImpresoraTiquetes {
 
     public void imprimirEntrada(Registro registro) {
         imprimirEncabezado("      TIQUETE DE ENTRADA");
-        System.out.println("Vehiculo: " + registro.getTipo() + " " + registro.getIdentificador());
+        System.out.println("Vehiculo: " + registro.getTipo().getNombre() + " " + registro.getIdentificador());
         System.out.println("Cliente:  " + registro.getCliente().getNombre());
         System.out.println("Entrada:  " + registro.getHoraEntrada().toLocalTime());
         System.out.println(LINEA);
@@ -17,7 +18,7 @@ public class ImpresoraTiquetes {
 
     public void imprimirSalida(Registro registro, long horas, String referencia) {
         imprimirEncabezado("      TIQUETE DE SALIDA");
-        System.out.println("Vehiculo: " + registro.getTipo() + " " + registro.getIdentificador());
+        System.out.println("Vehiculo: " + registro.getTipo().getNombre() + " " + registro.getIdentificador());
         System.out.println("Cliente:  " + registro.getCliente().getNombre());
         System.out.println("Entrada:  " + registro.getHoraEntrada().toLocalTime());
         System.out.println("Salida:   " + registro.getHoraSalida().toLocalTime());
@@ -34,8 +35,8 @@ public class ImpresoraTiquetes {
         System.out.println(LINEA);
     }
 
-    public void imprimirSinCupo(String tipo, String identificador) {
-        System.out.println("No hay cupo para " + tipo + " (" + identificador + ")");
+    public void imprimirSinCupo(TipoVehiculo tipo, String identificador) {
+        System.out.println("No hay cupo para " + tipo.getNombre() + " (" + identificador + ")");
     }
 
     public void imprimirNoEncontrado(String identificador) {
@@ -44,10 +45,6 @@ public class ImpresoraTiquetes {
 
     public void imprimirMedioPagoInvalido(String medioPago) {
         System.out.println("Medio de pago no valido: " + medioPago);
-    }
-
-    public void imprimirTipoNoSoportado(String tipo) {
-        System.out.println("Tipo de vehiculo no soportado: " + tipo);
     }
 
     public void terminarOperacion() {

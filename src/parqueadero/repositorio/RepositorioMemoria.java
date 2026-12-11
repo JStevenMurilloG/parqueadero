@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import parqueadero.modelo.Registro;
+import parqueadero.modelo.TipoVehiculo;
 
 public class RepositorioMemoria {
 
@@ -22,7 +23,7 @@ public class RepositorioMemoria {
         return null;
     }
 
-    public int contarActivosPorTipo(String tipo) {
+    public int contarActivosPorTipo(TipoVehiculo tipo) {
         int cantidad = 0;
         for (Registro r : registros) {
             if (r.getTipo().equals(tipo) && r.isActivo()) {
