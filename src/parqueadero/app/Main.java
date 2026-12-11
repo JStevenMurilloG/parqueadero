@@ -46,7 +46,8 @@ public class Main {
         MedioPago efectivo = new PagoEfectivo();
         MedioPago tarjeta = new PagoTarjeta(0.03);
         MedioPago nequi = new PagoBilleteraDigital("NEQUI", "Nequi", 1001);
-        List<MedioPago> mediosPago = List.of(efectivo, tarjeta, nequi);
+        MedioPago daviplata = new PagoBilleteraDigital("DAVIPLATA", "Daviplata", 2001);
+        List<MedioPago> mediosPago = List.of(efectivo, tarjeta, nequi, daviplata);
 
         PlanCobro tarifaPlena = new TarifaPlena();
         PlanCobro estudiante = new DescuentoEstudiante(0.10);
