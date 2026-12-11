@@ -1,28 +1,33 @@
 package parqueadero.repositorio;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
+import java.util.Optional;
 
 import parqueadero.modelo.Registro;
 import parqueadero.modelo.TipoVehiculo;
 
-public class RepositorioMemoria {
+public class RepositorioMemoria implements RepositorioRegistros {
 
-    private List<Registro> registros = new ArrayList<>();
+    private final List<Registro> registros = new ArrayList<>();
 
+    @Override
     public void guardar(Registro registro) {
         registros.add(registro);
     }
 
-    public Registro buscarActivo(String identificador) {
+    @Override
+    public Optional<Registro> buscarActivo(String identificador) {
         for (Registro r : registros) {
             if (r.getIdentificador().equals(identificador) && r.isActivo()) {
-                return r;
+                return Optional.of(r);
             }
         }
-        return null;
+        return Optional.empty();
     }
 
+    @Override
     public int contarActivosPorTipo(TipoVehiculo tipo) {
         int cantidad = 0;
         for (Registro r : registros) {
@@ -33,7 +38,8 @@ public class RepositorioMemoria {
         return cantidad;
     }
 
+    @Override
     public List<Registro> listar() {
-        return registros;
+        return Collections.unmodifiableList(registros);
     }
 }

@@ -5,30 +5,13 @@ import java.util.Map;
 import parqueadero.modelo.TipoVehiculo;
 import parqueadero.pago.MedioPago;
 
-public class ImpresoraReportes {
+/** Lo que la administración necesita presentar. */
+public interface ImpresoraReportes {
 
-    private static final String LINEA = "==============================";
+    void imprimirCierreCaja(Map<MedioPago, Double> totalesPorMedio, double total);
 
-    public void imprimirCierreCaja(Map<MedioPago, Double> totalesPorMedio, double total) {
-        System.out.println("======= CIERRE DE CAJA =======");
-        for (Map.Entry<MedioPago, Double> fila : totalesPorMedio.entrySet()) {
-            System.out.println(String.format("%-9s %s", fila.getKey().getNombreCierre() + ":",
-                    FormatoMoneda.formatear(fila.getValue())));
-        }
-        System.out.println("Total:    " + FormatoMoneda.formatear(total));
-        System.out.println(LINEA);
-    }
+    void imprimirReporteMensual(Map<TipoVehiculo, Integer> vehiculosPorTipo, double ingresos);
 
-    public void imprimirReporteMensual(Map<TipoVehiculo, Integer> vehiculosPorTipo, double ingresos) {
-        System.out.println("====== REPORTE MENSUAL =======");
-        for (Map.Entry<TipoVehiculo, Integer> fila : vehiculosPorTipo.entrySet()) {
-            System.out.println(String.format("%-11s %d", fila.getKey().getNombrePlural() + ":", fila.getValue()));
-        }
-        System.out.println("Ingresos:   " + FormatoMoneda.formatear(ingresos));
-        System.out.println(LINEA);
-    }
-
-    public void terminarOperacion() {
-        System.out.println();
-    }
+    /** Marca el final de una operación de administración. */
+    void terminarOperacion();
 }

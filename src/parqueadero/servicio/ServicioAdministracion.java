@@ -8,19 +8,21 @@ import parqueadero.caja.Caja;
 import parqueadero.impresion.ImpresoraReportes;
 import parqueadero.modelo.Registro;
 import parqueadero.modelo.TipoVehiculo;
-import parqueadero.notificacion.NotificadorCorreo;
-import parqueadero.repositorio.RepositorioMemoria;
+import parqueadero.notificacion.Notificador;
+import parqueadero.repositorio.RepositorioRegistros;
+import parqueadero.roles.OperacionesAdministracion;
 
-public class ServicioAdministracion {
+/** Reglas de la administración: cierre de caja, reporte mensual y promociones. */
+public class ServicioAdministracion implements OperacionesAdministracion {
 
-    private final RepositorioMemoria repositorio;
+    private final RepositorioRegistros repositorio;
     private final Caja caja;
     private final ImpresoraReportes impresora;
-    private final NotificadorCorreo notificador;
+    private final Notificador notificador;
     private final List<TipoVehiculo> tiposVehiculo;
 
-    public ServicioAdministracion(RepositorioMemoria repositorio, Caja caja, ImpresoraReportes impresora,
-            NotificadorCorreo notificador, List<TipoVehiculo> tiposVehiculo) {
+    public ServicioAdministracion(RepositorioRegistros repositorio, Caja caja, ImpresoraReportes impresora,
+            Notificador notificador, List<TipoVehiculo> tiposVehiculo) {
         this.repositorio = repositorio;
         this.caja = caja;
         this.impresora = impresora;
@@ -28,12 +30,14 @@ public class ServicioAdministracion {
         this.tiposVehiculo = tiposVehiculo;
     }
 
+    @Override
     public void cerrarCaja() {
         impresora.imprimirCierreCaja(caja.getTotalesPorMedio(), caja.getTotal());
         impresora.terminarOperacion();
         caja.reiniciar();
     }
 
+    @Override
     public void generarReporteMensual() {
         Map<TipoVehiculo, Integer> vehiculosPorTipo = new LinkedHashMap<>();
         for (TipoVehiculo tipo : tiposVehiculo) {
@@ -50,11 +54,10 @@ public class ServicioAdministracion {
         impresora.terminarOperacion();
     }
 
+    @Override
     public void enviarCorreoPromocional(String mensaje) {
         for (Registro r : repositorio.listar()) {
-            if (r.getCliente().getCorreo() != null) {
-                notificador.enviar(r.getCliente().getCorreo(), "Promocion", mensaje);
-            }
+            notificador.notificar(r.getCliente(), "Promocion", mensaje);
         }
         impresora.terminarOperacion();
     }

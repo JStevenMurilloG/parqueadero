@@ -8,18 +8,20 @@ import parqueadero.cobro.DescuentoEstudiante;
 import parqueadero.cobro.Mensualidad;
 import parqueadero.cobro.PlanCobro;
 import parqueadero.cobro.TarifaPlena;
-import parqueadero.impresion.ImpresoraReportes;
-import parqueadero.impresion.ImpresoraTiquetes;
+import parqueadero.impresion.ImpresoraReportesConsola;
+import parqueadero.impresion.ImpresoraTiquetesConsola;
 import parqueadero.modelo.Bicicleta;
 import parqueadero.modelo.Cliente;
 import parqueadero.modelo.TipoVehiculo;
 import parqueadero.modelo.VehiculoConPlaca;
+import parqueadero.notificacion.Notificador;
 import parqueadero.notificacion.NotificadorCorreo;
 import parqueadero.pago.MedioPago;
 import parqueadero.pago.PagoBilleteraDigital;
 import parqueadero.pago.PagoEfectivo;
 import parqueadero.pago.PagoTarjeta;
 import parqueadero.repositorio.RepositorioMemoria;
+import parqueadero.repositorio.RepositorioRegistros;
 import parqueadero.roles.Administrador;
 import parqueadero.roles.OperacionesAdministracion;
 import parqueadero.roles.OperacionesTaquilla;
@@ -27,31 +29,43 @@ import parqueadero.roles.Taquillero;
 import parqueadero.servicio.ServicioAdministracion;
 import parqueadero.servicio.ServicioTaquilla;
 
+/**
+ * Punto de ensamblaje: el único lugar que conoce las clases concretas. Aquí se
+ * configuran los tipos de vehículo, los medios de pago y los planes de cobro,
+ * se conectan los servicios y se ejecuta el escenario del día.
+ */
 public class Main {
 
     public static void main(String[] args) {
+        // Configuración del parqueadero
         TipoVehiculo carro = new TipoVehiculo("CARRO", "Carros", 4000, 2);
         TipoVehiculo moto = new TipoVehiculo("MOTO", "Motos", 2000, 3);
         TipoVehiculo bicicleta = new TipoVehiculo("BICICLETA", "Bicicletas", 500, 5);
         List<TipoVehiculo> tiposVehiculo = List.of(carro, moto, bicicleta);
 
-        RepositorioMemoria repositorio = new RepositorioMemoria();
         MedioPago efectivo = new PagoEfectivo();
         MedioPago tarjeta = new PagoTarjeta(0.03);
         MedioPago nequi = new PagoBilleteraDigital("NEQUI", "Nequi", 1001);
-        Caja caja = new Caja(List.of(efectivo, tarjeta, nequi));
-        NotificadorCorreo notificador = new NotificadorCorreo();
-        ServicioTaquilla servicioTaquilla = new ServicioTaquilla(repositorio, caja, new ImpresoraTiquetes(), notificador);
-        ServicioAdministracion servicioAdministracion = new ServicioAdministracion(repositorio, caja,
-                new ImpresoraReportes(), notificador, tiposVehiculo);
-
-        OperacionesTaquilla taquillero = new Taquillero("Pedro", servicioTaquilla);
-        OperacionesAdministracion administrador = new Administrador("Laura", servicioAdministracion);
+        List<MedioPago> mediosPago = List.of(efectivo, tarjeta, nequi);
 
         PlanCobro tarifaPlena = new TarifaPlena();
         PlanCobro estudiante = new DescuentoEstudiante(0.10);
         PlanCobro mensualidad = new Mensualidad();
 
+        // Ensamblaje
+        RepositorioRegistros repositorio = new RepositorioMemoria();
+        Notificador notificador = new NotificadorCorreo();
+        Caja caja = new Caja(mediosPago);
+
+        ServicioTaquilla servicioTaquilla = new ServicioTaquilla(repositorio, caja,
+                new ImpresoraTiquetesConsola(), notificador);
+        ServicioAdministracion servicioAdministracion = new ServicioAdministracion(repositorio, caja,
+                new ImpresoraReportesConsola(), notificador, tiposVehiculo);
+
+        OperacionesTaquilla taquillero = new Taquillero("Pedro", servicioTaquilla);
+        OperacionesAdministracion administrador = new Administrador("Laura", servicioAdministracion);
+
+        // Escenario
         Cliente ana = new Cliente("Ana Gomez", "ana@correo.com", tarifaPlena);
         Cliente luis = new Cliente("Luis Rios", null, estudiante);
         Cliente marta = new Cliente("Marta Lopez", "marta@correo.com", mensualidad);

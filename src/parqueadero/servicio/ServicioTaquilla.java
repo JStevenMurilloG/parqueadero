@@ -1,34 +1,39 @@
 package parqueadero.servicio;
 
 import java.time.LocalDateTime;
+import java.util.Optional;
 
 import parqueadero.caja.Caja;
 import parqueadero.impresion.ImpresoraTiquetes;
 import parqueadero.modelo.Cliente;
 import parqueadero.modelo.Registro;
 import parqueadero.modelo.Vehiculo;
-import parqueadero.notificacion.NotificadorCorreo;
+import parqueadero.notificacion.Notificador;
 import parqueadero.pago.MedioPago;
 import parqueadero.pago.Pago;
-import parqueadero.repositorio.RepositorioMemoria;
+import parqueadero.repositorio.RepositorioRegistros;
+import parqueadero.roles.OperacionesTaquilla;
 
-public class ServicioTaquilla {
+/** Reglas de la taquilla: controla los cupos a la entrada y cobra a la salida. */
+public class ServicioTaquilla implements OperacionesTaquilla {
 
-    private final RepositorioMemoria repositorio;
+    private final RepositorioRegistros repositorio;
     private final Caja caja;
     private final ImpresoraTiquetes impresora;
-    private final NotificadorCorreo notificador;
+    private final Notificador notificador;
 
-    public ServicioTaquilla(RepositorioMemoria repositorio, Caja caja, ImpresoraTiquetes impresora,
-            NotificadorCorreo notificador) {
+    public ServicioTaquilla(RepositorioRegistros repositorio, Caja caja, ImpresoraTiquetes impresora,
+            Notificador notificador) {
         this.repositorio = repositorio;
         this.caja = caja;
         this.impresora = impresora;
         this.notificador = notificador;
     }
 
+    @Override
     public void registrarEntrada(Vehiculo vehiculo, Cliente cliente, LocalDateTime hora) {
-        if (!vehiculo.getTipo().hayCupo(repositorio.contarActivosPorTipo(vehiculo.getTipo()))) {
+        int ocupados = repositorio.contarActivosPorTipo(vehiculo.getTipo());
+        if (!vehiculo.getTipo().hayCupo(ocupados)) {
             impresora.imprimirSinCupo(vehiculo);
             impresora.terminarOperacion();
             return;
@@ -41,30 +46,28 @@ public class ServicioTaquilla {
         impresora.terminarOperacion();
     }
 
+    @Override
     public void registrarSalida(String identificador, LocalDateTime hora, MedioPago medioPago) {
-        Registro registro = repositorio.buscarActivo(identificador);
-        if (registro == null) {
+        Optional<Registro> encontrado = repositorio.buscarActivo(identificador);
+        if (encontrado.isEmpty()) {
             impresora.imprimirNoEncontrado(identificador);
             impresora.terminarOperacion();
             return;
         }
+        Registro registro = encontrado.get();
+        Cliente cliente = registro.getCliente();
 
         long horas = registro.horasCobradas(hora);
-
-        double valor = registro.getCliente().calcularValor(registro.getTipo().calcularValor(horas));
+        double valor = cliente.calcularValor(registro.getTipo().calcularValor(horas));
 
         Pago pago = medioPago.cobrar(valor);
         caja.registrar(pago);
-
-        registro.getCliente().pagar(pago.getValor());
-
+        cliente.pagar(pago.getValor());
         registro.registrarSalida(hora, pago);
 
         impresora.imprimirSalida(registro, horas);
-        if (registro.getCliente().getCorreo() != null) {
-            notificador.enviar(registro.getCliente().getCorreo(), "Salida registrada",
-                    "Su vehiculo " + registro.getIdentificador() + " salio a las " + hora.toLocalTime() + ".");
-        }
+        notificador.notificar(cliente, "Salida registrada",
+                "Su vehiculo " + registro.getIdentificador() + " salio a las " + hora.toLocalTime() + ".");
         impresora.terminarOperacion();
     }
 }
