@@ -1,20 +1,17 @@
 package parqueadero.modelo;
 
+/** Las bicicletas no tienen placa: se identifican por el código de la ficha que se les entrega. */
 public class Bicicleta extends Vehiculo {
 
-    private String codigoFicha;
+    private final String codigoFicha;
 
     public Bicicleta(TipoVehiculo tipo, String codigoFicha) {
-        super(tipo, null);
+        super(tipo);
         this.codigoFicha = codigoFicha;
     }
 
     @Override
-    public String getPlaca() {
-        throw new UnsupportedOperationException("Las bicicletas no tienen placa");
-    }
-
-    public String getCodigoFicha() {
+    public String getIdentificador() {
         return codigoFicha;
     }
 }

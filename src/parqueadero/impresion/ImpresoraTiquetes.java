@@ -2,7 +2,7 @@ package parqueadero.impresion;
 
 import parqueadero.modelo.ClienteMensualidad;
 import parqueadero.modelo.Registro;
-import parqueadero.modelo.TipoVehiculo;
+import parqueadero.modelo.Vehiculo;
 import parqueadero.pago.Pago;
 
 public class ImpresoraTiquetes {
@@ -35,8 +35,8 @@ public class ImpresoraTiquetes {
         System.out.println(LINEA);
     }
 
-    public void imprimirSinCupo(TipoVehiculo tipo, String identificador) {
-        System.out.println("No hay cupo para " + tipo.getNombre() + " (" + identificador + ")");
+    public void imprimirSinCupo(Vehiculo vehiculo) {
+        System.out.println("No hay cupo para " + vehiculo.getTipo().getNombre() + " (" + vehiculo.getIdentificador() + ")");
     }
 
     public void imprimirNoEncontrado(String identificador) {

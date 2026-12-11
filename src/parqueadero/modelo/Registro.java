@@ -7,17 +7,15 @@ import parqueadero.pago.Pago;
 
 public class Registro {
 
-    private final String identificador;
-    private final TipoVehiculo tipo;
+    private final Vehiculo vehiculo;
     private final Cliente cliente;
     private final LocalDateTime horaEntrada;
     private LocalDateTime horaSalida;
     private Pago pago;
     private boolean activo;
 
-    public Registro(String identificador, TipoVehiculo tipo, Cliente cliente, LocalDateTime horaEntrada) {
-        this.identificador = identificador;
-        this.tipo = tipo;
+    public Registro(Vehiculo vehiculo, Cliente cliente, LocalDateTime horaEntrada) {
+        this.vehiculo = vehiculo;
         this.cliente = cliente;
         this.horaEntrada = horaEntrada;
         this.activo = true;
@@ -40,11 +38,11 @@ public class Registro {
     }
 
     public String getIdentificador() {
-        return identificador;
+        return vehiculo.getIdentificador();
     }
 
     public TipoVehiculo getTipo() {
-        return tipo;
+        return vehiculo.getTipo();
     }
 
     public Cliente getCliente() {

@@ -10,7 +10,7 @@ import parqueadero.modelo.Bicicleta;
 import parqueadero.modelo.Cliente;
 import parqueadero.modelo.ClienteMensualidad;
 import parqueadero.modelo.TipoVehiculo;
-import parqueadero.modelo.Vehiculo;
+import parqueadero.modelo.VehiculoConPlaca;
 import parqueadero.notificacion.NotificadorCorreo;
 import parqueadero.pago.MedioPago;
 import parqueadero.pago.PagoBilleteraDigital;
@@ -48,11 +48,11 @@ public class Main {
         Cliente marta = new ClienteMensualidad("Marta Lopez", "marta@correo.com");
         Cliente jorge = new Cliente("Jorge Perez", null, false);
 
-        taquillero.registrarEntrada(new Vehiculo(carro, "ABC123"), ana, LocalDateTime.of(2026, 11, 27, 8, 0));
-        taquillero.registrarEntrada(new Vehiculo(moto, "XYZ98F"), luis, LocalDateTime.of(2026, 11, 27, 8, 15));
+        taquillero.registrarEntrada(new VehiculoConPlaca(carro, "ABC123"), ana, LocalDateTime.of(2026, 11, 27, 8, 0));
+        taquillero.registrarEntrada(new VehiculoConPlaca(moto, "XYZ98F"), luis, LocalDateTime.of(2026, 11, 27, 8, 15));
         taquillero.registrarEntrada(new Bicicleta(bicicleta, "B-07"), luis, LocalDateTime.of(2026, 11, 27, 8, 30));
-        taquillero.registrarEntrada(new Vehiculo(carro, "DEF456"), marta, LocalDateTime.of(2026, 11, 27, 9, 0));
-        taquillero.registrarEntrada(new Vehiculo(carro, "GHI789"), jorge, LocalDateTime.of(2026, 11, 27, 9, 10));
+        taquillero.registrarEntrada(new VehiculoConPlaca(carro, "DEF456"), marta, LocalDateTime.of(2026, 11, 27, 9, 0));
+        taquillero.registrarEntrada(new VehiculoConPlaca(carro, "GHI789"), jorge, LocalDateTime.of(2026, 11, 27, 9, 10));
 
         taquillero.registrarSalida("ABC123", LocalDateTime.of(2026, 11, 27, 10, 20), efectivo);
         taquillero.registrarSalida("XYZ98F", LocalDateTime.of(2026, 11, 27, 9, 0), nequi);

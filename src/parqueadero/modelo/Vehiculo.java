@@ -1,18 +1,18 @@
 package parqueadero.modelo;
 
-public class Vehiculo {
+/**
+ * Todo vehículo tiene un tipo y un identificador con el que se busca a la salida.
+ * Cada subclase decide de dónde sale su identificador (placa, ficha...).
+ */
+public abstract class Vehiculo {
 
-    protected String placa;
-    protected TipoVehiculo tipo;
+    private final TipoVehiculo tipo;
 
-    public Vehiculo(TipoVehiculo tipo, String placa) {
-        this.placa = placa;
+    protected Vehiculo(TipoVehiculo tipo) {
         this.tipo = tipo;
     }
 
-    public String getPlaca() {
-        return placa;
-    }
+    public abstract String getIdentificador();
 
     public TipoVehiculo getTipo() {
         return tipo;

@@ -4,7 +4,6 @@ import java.time.LocalDateTime;
 
 import parqueadero.caja.Caja;
 import parqueadero.impresion.ImpresoraTiquetes;
-import parqueadero.modelo.Bicicleta;
 import parqueadero.modelo.Cliente;
 import parqueadero.modelo.ClienteMensualidad;
 import parqueadero.modelo.Registro;
@@ -30,20 +29,13 @@ public class ServicioTaquilla {
     }
 
     public void registrarEntrada(Vehiculo vehiculo, Cliente cliente, LocalDateTime hora) {
-        String identificador;
-        if (vehiculo instanceof Bicicleta) {
-            identificador = ((Bicicleta) vehiculo).getCodigoFicha();
-        } else {
-            identificador = vehiculo.getPlaca();
-        }
-
         if (!vehiculo.getTipo().hayCupo(repositorio.contarActivosPorTipo(vehiculo.getTipo()))) {
-            impresora.imprimirSinCupo(vehiculo.getTipo(), identificador);
+            impresora.imprimirSinCupo(vehiculo);
             impresora.terminarOperacion();
             return;
         }
 
-        Registro registro = new Registro(identificador, vehiculo.getTipo(), cliente, hora);
+        Registro registro = new Registro(vehiculo, cliente, hora);
         repositorio.guardar(registro);
 
         impresora.imprimirEntrada(registro);
