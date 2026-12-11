@@ -1,6 +1,5 @@
 package parqueadero.impresion;
 
-import parqueadero.modelo.ClienteMensualidad;
 import parqueadero.modelo.Registro;
 import parqueadero.modelo.Vehiculo;
 import parqueadero.pago.Pago;
@@ -25,11 +24,7 @@ public class ImpresoraTiquetes {
         System.out.println("Entrada:  " + registro.getHoraEntrada().toLocalTime());
         System.out.println("Salida:   " + registro.getHoraSalida().toLocalTime());
         System.out.println("Tiempo:   " + horas + " h");
-        if (registro.getCliente() instanceof ClienteMensualidad) {
-            System.out.println("Valor:    Mensualidad");
-        } else {
-            System.out.println("Valor:    " + FormatoMoneda.formatear(pago.getValor()));
-        }
+        System.out.println("Valor:    " + registro.getCliente().describirValor(pago.getValor()));
         System.out.println("Pago:     " + pago.getMedio().getNombre());
         pago.getReferencia().ifPresent(referencia -> System.out.println("Ref.:     " + referencia));
         System.out.println(LINEA);

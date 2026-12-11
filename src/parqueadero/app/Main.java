@@ -4,11 +4,14 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 import parqueadero.caja.Caja;
+import parqueadero.cobro.DescuentoEstudiante;
+import parqueadero.cobro.Mensualidad;
+import parqueadero.cobro.PlanCobro;
+import parqueadero.cobro.TarifaPlena;
 import parqueadero.impresion.ImpresoraReportes;
 import parqueadero.impresion.ImpresoraTiquetes;
 import parqueadero.modelo.Bicicleta;
 import parqueadero.modelo.Cliente;
-import parqueadero.modelo.ClienteMensualidad;
 import parqueadero.modelo.TipoVehiculo;
 import parqueadero.modelo.VehiculoConPlaca;
 import parqueadero.notificacion.NotificadorCorreo;
@@ -43,10 +46,14 @@ public class Main {
         Taquillero taquillero = new Taquillero("Pedro", servicioTaquilla);
         Administrador administrador = new Administrador("Laura", servicioAdministracion);
 
-        Cliente ana = new Cliente("Ana Gomez", "ana@correo.com", false);
-        Cliente luis = new Cliente("Luis Rios", null, true);
-        Cliente marta = new ClienteMensualidad("Marta Lopez", "marta@correo.com");
-        Cliente jorge = new Cliente("Jorge Perez", null, false);
+        PlanCobro tarifaPlena = new TarifaPlena();
+        PlanCobro estudiante = new DescuentoEstudiante(0.10);
+        PlanCobro mensualidad = new Mensualidad();
+
+        Cliente ana = new Cliente("Ana Gomez", "ana@correo.com", tarifaPlena);
+        Cliente luis = new Cliente("Luis Rios", null, estudiante);
+        Cliente marta = new Cliente("Marta Lopez", "marta@correo.com", mensualidad);
+        Cliente jorge = new Cliente("Jorge Perez", null, tarifaPlena);
 
         taquillero.registrarEntrada(new VehiculoConPlaca(carro, "ABC123"), ana, LocalDateTime.of(2026, 11, 27, 8, 0));
         taquillero.registrarEntrada(new VehiculoConPlaca(moto, "XYZ98F"), luis, LocalDateTime.of(2026, 11, 27, 8, 15));

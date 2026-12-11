@@ -5,7 +5,6 @@ import java.time.LocalDateTime;
 import parqueadero.caja.Caja;
 import parqueadero.impresion.ImpresoraTiquetes;
 import parqueadero.modelo.Cliente;
-import parqueadero.modelo.ClienteMensualidad;
 import parqueadero.modelo.Registro;
 import parqueadero.modelo.Vehiculo;
 import parqueadero.notificacion.NotificadorCorreo;
@@ -52,22 +51,12 @@ public class ServicioTaquilla {
 
         long horas = registro.horasCobradas(hora);
 
-        double valor = registro.getTipo().calcularValor(horas);
-
-        if (registro.getCliente().isEstudiante()) {
-            valor = valor - (valor * 0.10);
-        }
-
-        if (registro.getCliente() instanceof ClienteMensualidad) {
-            valor = 0;
-        }
+        double valor = registro.getCliente().calcularValor(registro.getTipo().calcularValor(horas));
 
         Pago pago = medioPago.cobrar(valor);
         caja.registrar(pago);
 
-        if (!(registro.getCliente() instanceof ClienteMensualidad)) {
-            registro.getCliente().pagar(pago.getValor());
-        }
+        registro.getCliente().pagar(pago.getValor());
 
         registro.registrarSalida(hora, pago);
 

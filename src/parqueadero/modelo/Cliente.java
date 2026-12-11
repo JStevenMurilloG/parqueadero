@@ -1,16 +1,26 @@
 package parqueadero.modelo;
 
+import parqueadero.cobro.PlanCobro;
+
 public class Cliente {
 
-    protected String nombre;
-    protected String correo;
-    protected boolean estudiante;
-    protected double totalPagado;
+    private final String nombre;
+    private final String correo;
+    private final PlanCobro plan;
+    private double totalPagado;
 
-    public Cliente(String nombre, String correo, boolean estudiante) {
+    public Cliente(String nombre, String correo, PlanCobro plan) {
         this.nombre = nombre;
         this.correo = correo;
-        this.estudiante = estudiante;
+        this.plan = plan;
+    }
+
+    public double calcularValor(double valorTarifa) {
+        return plan.calcularValor(valorTarifa);
+    }
+
+    public String describirValor(double valorCobrado) {
+        return plan.describirValor(valorCobrado);
     }
 
     public void pagar(double valor) {
@@ -23,10 +33,6 @@ public class Cliente {
 
     public String getCorreo() {
         return correo;
-    }
-
-    public boolean isEstudiante() {
-        return estudiante;
     }
 
     public double getTotalPagado() {
