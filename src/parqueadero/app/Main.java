@@ -41,7 +41,8 @@ public class Main {
         TipoVehiculo carro = new TipoVehiculo("CARRO", "Carros", 4000, 2);
         TipoVehiculo moto = new TipoVehiculo("MOTO", "Motos", 2000, 3);
         TipoVehiculo bicicleta = new TipoVehiculo("BICICLETA", "Bicicletas", 500, 5);
-        List<TipoVehiculo> tiposVehiculo = List.of(carro, moto, bicicleta);
+        TipoVehiculo camioneta = new TipoVehiculo("CAMIONETA", "Camionetas", 5000, 1);
+        List<TipoVehiculo> tiposVehiculo = List.of(carro, moto, bicicleta, camioneta);
 
         MedioPago efectivo = new PagoEfectivo();
         MedioPago tarjeta = new PagoTarjeta(0.03);
@@ -83,6 +84,9 @@ public class Main {
         taquillero.registrarSalida("B-07", LocalDateTime.of(2026, 11, 27, 12, 0), tarjeta);
         taquillero.registrarSalida("DEF456", LocalDateTime.of(2026, 11, 27, 17, 0), efectivo);
         taquillero.registrarSalida("ZZZ000", LocalDateTime.of(2026, 11, 27, 17, 5), efectivo);
+
+        taquillero.registrarEntrada(new VehiculoConPlaca(camioneta, "JKL321"), jorge, LocalDateTime.of(2026, 11, 27, 13, 0));
+        taquillero.registrarSalida("JKL321", LocalDateTime.of(2026, 11, 27, 15, 30), daviplata);
 
         administrador.cerrarCaja();
         administrador.generarReporteMensual();
