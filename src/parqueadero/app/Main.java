@@ -2,21 +2,33 @@ package parqueadero.app;
 
 import java.time.LocalDateTime;
 
+import parqueadero.caja.Caja;
+import parqueadero.impresion.ImpresoraReportes;
+import parqueadero.impresion.ImpresoraTiquetes;
 import parqueadero.modelo.Bicicleta;
 import parqueadero.modelo.Carro;
 import parqueadero.modelo.Cliente;
 import parqueadero.modelo.ClienteMensualidad;
 import parqueadero.modelo.Moto;
+import parqueadero.notificacion.NotificadorCorreo;
+import parqueadero.repositorio.RepositorioMemoria;
 import parqueadero.roles.Administrador;
 import parqueadero.roles.Taquillero;
-import parqueadero.servicio.ParqueaderoService;
+import parqueadero.servicio.ServicioAdministracion;
+import parqueadero.servicio.ServicioTaquilla;
 
 public class Main {
 
     public static void main(String[] args) {
-        ParqueaderoService servicio = new ParqueaderoService();
-        Taquillero taquillero = new Taquillero("Pedro", servicio);
-        Administrador administrador = new Administrador("Laura", servicio);
+        RepositorioMemoria repositorio = new RepositorioMemoria();
+        Caja caja = new Caja();
+        NotificadorCorreo notificador = new NotificadorCorreo();
+        ServicioTaquilla servicioTaquilla = new ServicioTaquilla(repositorio, caja, new ImpresoraTiquetes(), notificador);
+        ServicioAdministracion servicioAdministracion = new ServicioAdministracion(repositorio, caja,
+                new ImpresoraReportes(), notificador);
+
+        Taquillero taquillero = new Taquillero("Pedro", servicioTaquilla);
+        Administrador administrador = new Administrador("Laura", servicioAdministracion);
 
         Cliente ana = new Cliente("Ana Gomez", "ana@correo.com", false);
         Cliente luis = new Cliente("Luis Rios", null, true);
