@@ -15,7 +15,7 @@ public class RepositorioMemoria {
 
     public Registro buscarActivo(String identificador) {
         for (Registro r : registros) {
-            if (r.identificador.equals(identificador) && r.activo) {
+            if (r.getIdentificador().equals(identificador) && r.isActivo()) {
                 return r;
             }
         }
@@ -25,7 +25,7 @@ public class RepositorioMemoria {
     public int contarActivosPorTipo(String tipo) {
         int cantidad = 0;
         for (Registro r : registros) {
-            if (r.tipo.equals(tipo) && r.activo) {
+            if (r.getTipo().equals(tipo) && r.isActivo()) {
                 cantidad++;
             }
         }
