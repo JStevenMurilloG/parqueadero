@@ -7,10 +7,10 @@ import parqueadero.modelo.Vehiculo;
 import parqueadero.pago.MedioPago;
 import parqueadero.servicio.ServicioTaquilla;
 
-public class Taquillero implements OperacionesParqueadero {
+public class Taquillero implements OperacionesTaquilla {
 
-    private String nombre;
-    private ServicioTaquilla servicio;
+    private final String nombre;
+    private final ServicioTaquilla servicio;
 
     public Taquillero(String nombre, ServicioTaquilla servicio) {
         this.nombre = nombre;
@@ -27,16 +27,7 @@ public class Taquillero implements OperacionesParqueadero {
         servicio.registrarSalida(identificador, hora, medioPago);
     }
 
-    @Override
-    public void cerrarCaja() {
-        throw new UnsupportedOperationException("El taquillero " + nombre + " no puede cerrar caja");
-    }
-
-    @Override
-    public void generarReporteMensual() {
-    }
-
-    @Override
-    public void enviarCorreoPromocional(String mensaje) {
+    public String getNombre() {
+        return nombre;
     }
 }

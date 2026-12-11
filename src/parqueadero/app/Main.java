@@ -21,6 +21,8 @@ import parqueadero.pago.PagoEfectivo;
 import parqueadero.pago.PagoTarjeta;
 import parqueadero.repositorio.RepositorioMemoria;
 import parqueadero.roles.Administrador;
+import parqueadero.roles.OperacionesAdministracion;
+import parqueadero.roles.OperacionesTaquilla;
 import parqueadero.roles.Taquillero;
 import parqueadero.servicio.ServicioAdministracion;
 import parqueadero.servicio.ServicioTaquilla;
@@ -43,8 +45,8 @@ public class Main {
         ServicioAdministracion servicioAdministracion = new ServicioAdministracion(repositorio, caja,
                 new ImpresoraReportes(), notificador, tiposVehiculo);
 
-        Taquillero taquillero = new Taquillero("Pedro", servicioTaquilla);
-        Administrador administrador = new Administrador("Laura", servicioAdministracion);
+        OperacionesTaquilla taquillero = new Taquillero("Pedro", servicioTaquilla);
+        OperacionesAdministracion administrador = new Administrador("Laura", servicioAdministracion);
 
         PlanCobro tarifaPlena = new TarifaPlena();
         PlanCobro estudiante = new DescuentoEstudiante(0.10);
