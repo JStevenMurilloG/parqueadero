@@ -3,6 +3,8 @@ package parqueadero.modelo;
 import java.time.Duration;
 import java.time.LocalDateTime;
 
+import parqueadero.pago.Pago;
+
 public class Registro {
 
     private final String identificador;
@@ -10,8 +12,7 @@ public class Registro {
     private final Cliente cliente;
     private final LocalDateTime horaEntrada;
     private LocalDateTime horaSalida;
-    private double valor;
-    private String medioPago;
+    private Pago pago;
     private boolean activo;
 
     public Registro(String identificador, TipoVehiculo tipo, Cliente cliente, LocalDateTime horaEntrada) {
@@ -32,10 +33,9 @@ public class Registro {
         return horas;
     }
 
-    public void registrarSalida(LocalDateTime horaSalida, double valor, String medioPago) {
+    public void registrarSalida(LocalDateTime horaSalida, Pago pago) {
         this.horaSalida = horaSalida;
-        this.valor = valor;
-        this.medioPago = medioPago;
+        this.pago = pago;
         this.activo = false;
     }
 
@@ -59,12 +59,12 @@ public class Registro {
         return horaSalida;
     }
 
-    public double getValor() {
-        return valor;
+    public Pago getPago() {
+        return pago;
     }
 
-    public String getMedioPago() {
-        return medioPago;
+    public double getValor() {
+        return pago.getValor();
     }
 
     public boolean isActivo() {

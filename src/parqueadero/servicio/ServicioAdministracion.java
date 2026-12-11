@@ -29,8 +29,7 @@ public class ServicioAdministracion {
     }
 
     public void cerrarCaja() {
-        impresora.imprimirCierreCaja(caja.getTotalEfectivo(), caja.getTotalTarjeta(), caja.getTotalNequi(),
-                caja.getTotal());
+        impresora.imprimirCierreCaja(caja.getTotalesPorMedio(), caja.getTotal());
         impresora.terminarOperacion();
         caja.reiniciar();
     }

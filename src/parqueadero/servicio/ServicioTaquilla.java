@@ -10,6 +10,8 @@ import parqueadero.modelo.ClienteMensualidad;
 import parqueadero.modelo.Registro;
 import parqueadero.modelo.Vehiculo;
 import parqueadero.notificacion.NotificadorCorreo;
+import parqueadero.pago.MedioPago;
+import parqueadero.pago.Pago;
 import parqueadero.repositorio.RepositorioMemoria;
 
 public class ServicioTaquilla {
@@ -18,8 +20,6 @@ public class ServicioTaquilla {
     private final Caja caja;
     private final ImpresoraTiquetes impresora;
     private final NotificadorCorreo notificador;
-
-    private int consecutivoNequi = 1000;
 
     public ServicioTaquilla(RepositorioMemoria repositorio, Caja caja, ImpresoraTiquetes impresora,
             NotificadorCorreo notificador) {
@@ -50,7 +50,7 @@ public class ServicioTaquilla {
         impresora.terminarOperacion();
     }
 
-    public void registrarSalida(String identificador, LocalDateTime hora, String medioPago) {
+    public void registrarSalida(String identificador, LocalDateTime hora, MedioPago medioPago) {
         Registro registro = repositorio.buscarActivo(identificador);
         if (registro == null) {
             impresora.imprimirNoEncontrado(identificador);
@@ -70,33 +70,16 @@ public class ServicioTaquilla {
             valor = 0;
         }
 
-        String referencia = "";
-        switch (medioPago) {
-            case "EFECTIVO":
-                caja.registrarEfectivo(valor);
-                break;
-            case "TARJETA":
-                valor = valor + (valor * 0.03);
-                caja.registrarTarjeta(valor);
-                break;
-            case "NEQUI":
-                consecutivoNequi++;
-                referencia = "NEQUI-" + consecutivoNequi;
-                caja.registrarNequi(valor);
-                break;
-            default:
-                impresora.imprimirMedioPagoInvalido(medioPago);
-                impresora.terminarOperacion();
-                return;
-        }
+        Pago pago = medioPago.cobrar(valor);
+        caja.registrar(pago);
 
         if (!(registro.getCliente() instanceof ClienteMensualidad)) {
-            registro.getCliente().pagar(valor);
+            registro.getCliente().pagar(pago.getValor());
         }
 
-        registro.registrarSalida(hora, valor, medioPago);
+        registro.registrarSalida(hora, pago);
 
-        impresora.imprimirSalida(registro, horas, referencia);
+        impresora.imprimirSalida(registro, horas);
         if (registro.getCliente().getCorreo() != null) {
             notificador.enviar(registro.getCliente().getCorreo(), "Salida registrada",
                     "Su vehiculo " + registro.getIdentificador() + " salio a las " + hora.toLocalTime() + ".");

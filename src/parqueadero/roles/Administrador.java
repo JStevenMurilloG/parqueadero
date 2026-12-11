@@ -4,6 +4,7 @@ import java.time.LocalDateTime;
 
 import parqueadero.modelo.Cliente;
 import parqueadero.modelo.Vehiculo;
+import parqueadero.pago.MedioPago;
 import parqueadero.servicio.ServicioAdministracion;
 
 public class Administrador implements OperacionesParqueadero {
@@ -22,7 +23,7 @@ public class Administrador implements OperacionesParqueadero {
     }
 
     @Override
-    public void registrarSalida(String identificador, LocalDateTime hora, String medioPago) {
+    public void registrarSalida(String identificador, LocalDateTime hora, MedioPago medioPago) {
         throw new UnsupportedOperationException("El administrador " + nombre + " no registra salidas");
     }
 

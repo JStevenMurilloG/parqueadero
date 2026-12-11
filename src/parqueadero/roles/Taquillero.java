@@ -4,6 +4,7 @@ import java.time.LocalDateTime;
 
 import parqueadero.modelo.Cliente;
 import parqueadero.modelo.Vehiculo;
+import parqueadero.pago.MedioPago;
 import parqueadero.servicio.ServicioTaquilla;
 
 public class Taquillero implements OperacionesParqueadero {
@@ -22,7 +23,7 @@ public class Taquillero implements OperacionesParqueadero {
     }
 
     @Override
-    public void registrarSalida(String identificador, LocalDateTime hora, String medioPago) {
+    public void registrarSalida(String identificador, LocalDateTime hora, MedioPago medioPago) {
         servicio.registrarSalida(identificador, hora, medioPago);
     }
 

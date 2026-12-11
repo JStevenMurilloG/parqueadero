@@ -3,6 +3,7 @@ package parqueadero.impresion;
 import parqueadero.modelo.ClienteMensualidad;
 import parqueadero.modelo.Registro;
 import parqueadero.modelo.TipoVehiculo;
+import parqueadero.pago.Pago;
 
 public class ImpresoraTiquetes {
 
@@ -16,7 +17,8 @@ public class ImpresoraTiquetes {
         System.out.println(LINEA);
     }
 
-    public void imprimirSalida(Registro registro, long horas, String referencia) {
+    public void imprimirSalida(Registro registro, long horas) {
+        Pago pago = registro.getPago();
         imprimirEncabezado("      TIQUETE DE SALIDA");
         System.out.println("Vehiculo: " + registro.getTipo().getNombre() + " " + registro.getIdentificador());
         System.out.println("Cliente:  " + registro.getCliente().getNombre());
@@ -26,12 +28,10 @@ public class ImpresoraTiquetes {
         if (registro.getCliente() instanceof ClienteMensualidad) {
             System.out.println("Valor:    Mensualidad");
         } else {
-            System.out.println("Valor:    " + FormatoMoneda.formatear(registro.getValor()));
+            System.out.println("Valor:    " + FormatoMoneda.formatear(pago.getValor()));
         }
-        System.out.println("Pago:     " + registro.getMedioPago());
-        if (!referencia.equals("")) {
-            System.out.println("Ref.:     " + referencia);
-        }
+        System.out.println("Pago:     " + pago.getMedio().getNombre());
+        pago.getReferencia().ifPresent(referencia -> System.out.println("Ref.:     " + referencia));
         System.out.println(LINEA);
     }
 
@@ -41,10 +41,6 @@ public class ImpresoraTiquetes {
 
     public void imprimirNoEncontrado(String identificador) {
         System.out.println("No se encontro el vehiculo " + identificador);
-    }
-
-    public void imprimirMedioPagoInvalido(String medioPago) {
-        System.out.println("Medio de pago no valido: " + medioPago);
     }
 
     public void terminarOperacion() {

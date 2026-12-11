@@ -12,6 +12,10 @@ import parqueadero.modelo.ClienteMensualidad;
 import parqueadero.modelo.TipoVehiculo;
 import parqueadero.modelo.Vehiculo;
 import parqueadero.notificacion.NotificadorCorreo;
+import parqueadero.pago.MedioPago;
+import parqueadero.pago.PagoBilleteraDigital;
+import parqueadero.pago.PagoEfectivo;
+import parqueadero.pago.PagoTarjeta;
 import parqueadero.repositorio.RepositorioMemoria;
 import parqueadero.roles.Administrador;
 import parqueadero.roles.Taquillero;
@@ -27,7 +31,10 @@ public class Main {
         List<TipoVehiculo> tiposVehiculo = List.of(carro, moto, bicicleta);
 
         RepositorioMemoria repositorio = new RepositorioMemoria();
-        Caja caja = new Caja();
+        MedioPago efectivo = new PagoEfectivo();
+        MedioPago tarjeta = new PagoTarjeta(0.03);
+        MedioPago nequi = new PagoBilleteraDigital("NEQUI", "Nequi", 1001);
+        Caja caja = new Caja(List.of(efectivo, tarjeta, nequi));
         NotificadorCorreo notificador = new NotificadorCorreo();
         ServicioTaquilla servicioTaquilla = new ServicioTaquilla(repositorio, caja, new ImpresoraTiquetes(), notificador);
         ServicioAdministracion servicioAdministracion = new ServicioAdministracion(repositorio, caja,
@@ -47,11 +54,11 @@ public class Main {
         taquillero.registrarEntrada(new Vehiculo(carro, "DEF456"), marta, LocalDateTime.of(2026, 11, 27, 9, 0));
         taquillero.registrarEntrada(new Vehiculo(carro, "GHI789"), jorge, LocalDateTime.of(2026, 11, 27, 9, 10));
 
-        taquillero.registrarSalida("ABC123", LocalDateTime.of(2026, 11, 27, 10, 20), "EFECTIVO");
-        taquillero.registrarSalida("XYZ98F", LocalDateTime.of(2026, 11, 27, 9, 0), "NEQUI");
-        taquillero.registrarSalida("B-07", LocalDateTime.of(2026, 11, 27, 12, 0), "TARJETA");
-        taquillero.registrarSalida("DEF456", LocalDateTime.of(2026, 11, 27, 17, 0), "EFECTIVO");
-        taquillero.registrarSalida("ZZZ000", LocalDateTime.of(2026, 11, 27, 17, 5), "EFECTIVO");
+        taquillero.registrarSalida("ABC123", LocalDateTime.of(2026, 11, 27, 10, 20), efectivo);
+        taquillero.registrarSalida("XYZ98F", LocalDateTime.of(2026, 11, 27, 9, 0), nequi);
+        taquillero.registrarSalida("B-07", LocalDateTime.of(2026, 11, 27, 12, 0), tarjeta);
+        taquillero.registrarSalida("DEF456", LocalDateTime.of(2026, 11, 27, 17, 0), efectivo);
+        taquillero.registrarSalida("ZZZ000", LocalDateTime.of(2026, 11, 27, 17, 5), efectivo);
 
         administrador.cerrarCaja();
         administrador.generarReporteMensual();

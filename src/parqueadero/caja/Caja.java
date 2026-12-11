@@ -1,42 +1,41 @@
 package parqueadero.caja;
 
+import java.util.Collections;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+
+import parqueadero.pago.MedioPago;
+import parqueadero.pago.Pago;
+
+/** Acumula lo recaudado por cada medio de pago, en el orden en que se aceptan. */
 public class Caja {
 
-    private double totalEfectivo = 0;
-    private double totalTarjeta = 0;
-    private double totalNequi = 0;
+    private final Map<MedioPago, Double> totales = new LinkedHashMap<>();
 
-    public void registrarEfectivo(double valor) {
-        totalEfectivo = totalEfectivo + valor;
+    public Caja(List<MedioPago> mediosAceptados) {
+        for (MedioPago medio : mediosAceptados) {
+            totales.put(medio, 0.0);
+        }
     }
 
-    public void registrarTarjeta(double valor) {
-        totalTarjeta = totalTarjeta + valor;
+    public void registrar(Pago pago) {
+        totales.merge(pago.getMedio(), pago.getValor(), Double::sum);
     }
 
-    public void registrarNequi(double valor) {
-        totalNequi = totalNequi + valor;
-    }
-
-    public double getTotalEfectivo() {
-        return totalEfectivo;
-    }
-
-    public double getTotalTarjeta() {
-        return totalTarjeta;
-    }
-
-    public double getTotalNequi() {
-        return totalNequi;
+    public Map<MedioPago, Double> getTotalesPorMedio() {
+        return Collections.unmodifiableMap(totales);
     }
 
     public double getTotal() {
-        return totalEfectivo + totalTarjeta + totalNequi;
+        double total = 0;
+        for (double valor : totales.values()) {
+            total = total + valor;
+        }
+        return total;
     }
 
     public void reiniciar() {
-        totalEfectivo = 0;
-        totalTarjeta = 0;
-        totalNequi = 0;
+        totales.replaceAll((medio, valor) -> 0.0);
     }
 }

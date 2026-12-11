@@ -3,16 +3,18 @@ package parqueadero.impresion;
 import java.util.Map;
 
 import parqueadero.modelo.TipoVehiculo;
+import parqueadero.pago.MedioPago;
 
 public class ImpresoraReportes {
 
     private static final String LINEA = "==============================";
 
-    public void imprimirCierreCaja(double efectivo, double tarjeta, double nequi, double total) {
+    public void imprimirCierreCaja(Map<MedioPago, Double> totalesPorMedio, double total) {
         System.out.println("======= CIERRE DE CAJA =======");
-        System.out.println("Efectivo: " + FormatoMoneda.formatear(efectivo));
-        System.out.println("Tarjeta:  " + FormatoMoneda.formatear(tarjeta));
-        System.out.println("Nequi:    " + FormatoMoneda.formatear(nequi));
+        for (Map.Entry<MedioPago, Double> fila : totalesPorMedio.entrySet()) {
+            System.out.println(String.format("%-9s %s", fila.getKey().getNombreCierre() + ":",
+                    FormatoMoneda.formatear(fila.getValue())));
+        }
         System.out.println("Total:    " + FormatoMoneda.formatear(total));
         System.out.println(LINEA);
     }
